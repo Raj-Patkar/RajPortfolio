@@ -1,31 +1,37 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Experience | Raj Patkar</title>
   <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700;1,800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
 <body>
 
+<div class="animated-bg-layer"></div>
+
 <header id="site-header">
   <nav>
-    <div class="logo">Raj Portfolio</div>
+    <div class="logo">Raj<span>.</span></div>
     <div class="hamburger" onclick="toggleMenu()">
       <div></div><div></div><div></div>
     </div>
     <ul id="nav-menu">
       <li><a href="index.html">Home</a></li>
       <li><a href="projects.html">Projects</a></li>
+      <li><a href="experience.html" class="active">Experience</a></li>
+      <li><a href="skills.html">Skills</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
   </nav>
 </header>
 
 <main class="experience-section">
-  <h1 class="experience-title">Experience</h1>
+  <p class="section-eyebrow" style="justify-content:center; margin-bottom: 20px;">My Journey</p>
+  <h1 class="experience-title"><span>Experience</span></h1>
+  <p class="page-subtitle">Internships, roles, and organizations that shaped my career.</p>
 
   <div class="experience-cards">
 
@@ -69,7 +75,7 @@
       <div class="experience-logo">
         <img src="models/gdg.jpg" alt="GDG Logo" />
       </div>
-      <h2>Google Developer Group - VIT</h2>
+      <h2>Google Developer Group — VIT</h2>
       <h4>Media Core Member</h4>
       <p>Led visual storytelling and promotional content for GDG events. Helped boost student engagement through multimedia strategy.</p>
     </div>
@@ -88,13 +94,13 @@
 
 <footer class="footer">
   <div class="footer-container">
-    <div class="footer-text">Thanks for visiting!</div>
+    <p class="footer-text">Connect with me</p>
     <div class="social-icons">
-      <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
-      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="https://github.com/Raj-Patkar" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/raj-patkar-10413b2aa/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="mailto:raj5patkar@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
     </div>
-    <div class="footer-copy">&copy; 2025 Raj Portfolio. All rights reserved.</div>
+    <p class="footer-copy">&copy; 2025 Raj Patkar</p>
   </div>
 </footer>
 
@@ -103,13 +109,11 @@
     document.getElementById("nav-menu")?.classList.toggle("active");
   }
 
-  /* Navbar scroll blur */
   const header = document.getElementById('site-header');
   window.addEventListener('scroll', () => {
     header.classList.toggle('scrolled', window.scrollY > 30);
   });
 
-  /* Scroll reveal */
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold: 0.12 });

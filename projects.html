@@ -1,23 +1,27 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects | Raj Patkar</title>
   <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700;1,800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
 <body>
 
+<div class="animated-bg-layer"></div>
+
 <header id="site-header">
   <nav class="navbar">
-    <div class="logo">Raj Portfolio</div>
+    <div class="logo">Raj<span>.</span></div>
     <div class="hamburger" id="hamburger">
       <div></div><div></div><div></div>
     </div>
     <ul class="nav-menu" id="nav-menu">
       <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="experience.html">Experience</a></li>
       <li><a href="skills.html">Skills</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
@@ -25,186 +29,197 @@
 </header>
 
 <main class="experience-section">
-  <h1 class="experience-title">Projects</h1>
+  <p class="section-eyebrow" style="justify-content:center; margin-bottom: 20px;">What I've Built</p>
+  <h1 class="experience-title"><span>Projects</span></h1>
+  <p class="page-subtitle">A collection of AI, full-stack, and software engineering work.</p>
 
   <div class="projects-stack">
 
     <div class="project-card reveal">
+      <span class="project-card-number">01</span>
       <div class="project-card-image">
-        <img src="https://riskandinsurance.com/wp-content/uploads/2023/08/AI-Healthcare-700x525-1-scaled.jpg" alt="Medical icon">
+        <img src="https://riskandinsurance.com/wp-content/uploads/2023/08/AI-Healthcare-700x525-1-scaled.jpg" alt="Medical AI">
       </div>
       <div class="project-card-info">
+        <h4>AI · Healthcare · Computer Vision</h4>
         <h2>MedExplain AI</h2>
-        <h4>AI-Powered Medical Report & X-Ray Analysis · Ongoing</h4>
-        <p>A full-stack healthcare platform that analyzes medical reports and chest X-rays using AI. It combines NLP-based report interpretation with a DenseNet121 computer vision model and Grad-CAM explainability to provide disease predictions, medical insights, and secure patient dashboards.</p>
+        <p>A full-stack healthcare platform that analyzes medical reports and chest X-rays using AI. Combines NLP-based report interpretation with a DenseNet121 computer vision model and Grad-CAM explainability to provide disease predictions, medical insights, and secure patient dashboards.</p>
         <button class="btn" onclick="window.open('https://github.com/Raj-Patkar/Smart_Complaint','_blank')">
-          <svg class="sparkle" viewBox="0 0 24 24" fill="#fff" width="18" height="18"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="sparkle" viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M8 5v14l11-7z"/></svg>
           <span class="text">View Repo</span>
         </button>
       </div>
     </div>
 
-
     <div class="project-card reveal">
+      <span class="project-card-number">02</span>
       <div class="project-card-image">
-        <img src="https://www.mindgate.solutions/wp-content/uploads/2019/08/adopt-digital-transaction.jpeg" alt="Bank icon">
+        <img src="https://www.mindgate.solutions/wp-content/uploads/2019/08/adopt-digital-transaction.jpeg" alt="Fintech AI">
       </div>
       <div class="project-card-info">
+        <h4>AI · Fintech · Neuro-Fuzzy</h4>
         <h2>AI Credit Scoring &amp; Loan Risk Analysis</h2>
-        <h4>Neuro-Fuzzy System </h4>
         <p>An AI-driven web-based fintech system that evaluates customer creditworthiness using a two-stage neuro-fuzzy model and predicts loan default risk using machine learning.</p>
         <button class="btn" onclick="window.open('models/Smartloan.pdf','_blank')">
-          <svg class="sparkle" viewBox="0 0 24 24" fill="#fff" width="18" height="18"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="sparkle" viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M8 5v14l11-7z"/></svg>
           <span class="text">View Live</span>
         </button>
       </div>
     </div>
 
-
     <div class="project-card reveal">
+      <span class="project-card-number">03</span>
       <div class="project-card-image">
-        <img src="https://s.yimg.com/uu/api/res/1.2/N23vi8FHQvGVb.WMSF8z0A--~B/aD05MDA7dz0xMjAwO2FwcGlkPXl0YWNoeW9u/http://globalfinance.zenfs.com/en_us/Finance/US_AFTP_SILICONALLEY_H_LIVE/The_historical_origins_of_6-84d9c25c8bd9c773cad44bfcb514bcaa" alt="AI Network Icon">
+        <img src="https://s.yimg.com/uu/api/res/1.2/N23vi8FHQvGVb.WMSF8z0A--~B/aD05MDA7dz0xMjAwO2FwcGlkPXl0YWNoeW9u/http://globalfinance.zenfs.com/en_us/Finance/US_AFTP_SILICONALLEY_H_LIVE/The_historical_origins_of_6-84d9c25c8bd9c773cad44bfcb514bcaa" alt="AI Moderation">
       </div>
       <div class="project-card-info">
+        <h4>Artificial Intelligence · NLP · Vision</h4>
         <h2>AI Content Moderation</h2>
-        <h4>Artificial Intelligence</h4>
         <p>An AI-powered content moderation system that analyzes text and images to identify harmful, unsafe, or inappropriate content in real time.</p>
         <button class="btn" onclick="window.open('models/AI-CensorPRO-report-1.pdf','_blank')">
-          <svg class="sparkle" viewBox="0 0 24 24" fill="#fff" width="18" height="18"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="sparkle" viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M8 5v14l11-7z"/></svg>
           <span class="text">View Live</span>
         </button>
       </div>
     </div>
 
-
     <div class="project-card reveal">
+      <span class="project-card-number">04</span>
       <div class="project-card-image">
-         <img src="https://www.yyan.in/wp-content/uploads/2022/05/complaint.png" alt="Complain icon">
+        <img src="https://www.yyan.in/wp-content/uploads/2022/05/complaint.png" alt="Complaint System">
       </div>
       <div class="project-card-info">
+        <h4>ML · NLP · Classification</h4>
         <h2>AI Complaint Management System</h2>
-        <h4>ML-Based Classification &amp; Clustering</h4>
         <p>A machine learning-powered web app that analyzes student complaints, performs multilingual classification (English + Hinglish), and clusters similar issues to help institutions identify patterns efficiently.</p>
         <button class="btn" onclick="window.open('https://github.com/Raj-Patkar/Smart_Complaint','_blank')">
-          <svg class="sparkle" viewBox="0 0 24 24" fill="#fff" width="18" height="18"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="sparkle" viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M8 5v14l11-7z"/></svg>
           <span class="text">View Repo</span>
         </button>
       </div>
     </div>
 
     <div class="project-card reveal">
+      <span class="project-card-number">05</span>
       <div class="project-card-image">
-        <img src="https://cdn-icons-png.flaticon.com/512/5726/5726455.png" alt="Kanban Board Project Icon"/>
+        <img src="https://cdn-icons-png.flaticon.com/512/5726/5726455.png" alt="Kanban Board">
       </div>
       <div class="project-card-info">
-        <h2>Real-Time Kanban Board</h2>
         <h4>WebSockets · Full Stack</h4>
+        <h2>Real-Time Kanban Board</h2>
         <p>A real-time collaborative Kanban board built using WebSockets, featuring live task sync across clients, drag-and-drop columns, task priorities, categories, and attachment support.</p>
         <button class="btn" onclick="window.open('models/assignment_submission.pdf','_blank')">
-          <svg class="sparkle" viewBox="0 0 24 24" fill="#fff" width="18" height="18"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="sparkle" viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M8 5v14l11-7z"/></svg>
           <span class="text">View Details</span>
         </button>
       </div>
     </div>
 
     <div class="project-card reveal">
+      <span class="project-card-number">06</span>
       <div class="project-card-image">
-        <img src="https://cdn-icons-png.flaticon.com/512/6823/6823086.png" alt="Employee Attrition Prediction Icon"/>
+        <img src="https://cdn-icons-png.flaticon.com/512/6823/6823086.png" alt="Employee Attrition">
       </div>
       <div class="project-card-info">
-        <h2>Employee Attrition Prediction</h2>
         <h4>Machine Learning · Data Mining</h4>
+        <h2>Employee Attrition Prediction</h2>
         <p>A machine learning–based system that predicts employee attrition using HR analytics data, helping organizations identify high-risk employees and improve retention strategies.</p>
         <button class="btn" onclick="window.open('https://employee-attrition-j7c5.onrender.com/','_blank')">
-          <svg class="sparkle" viewBox="0 0 24 24" fill="#fff" width="18" height="18"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="sparkle" viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M8 5v14l11-7z"/></svg>
           <span class="text">View Live</span>
         </button>
       </div>
     </div>
 
     <div class="project-card reveal">
+      <span class="project-card-number">07</span>
       <div class="project-card-image">
-        <img src="https://www.pngall.com/wp-content/uploads/13/Paint-Palette-Design-PNG-File.png" alt="Paint App"/>
+        <img src="https://www.pngall.com/wp-content/uploads/13/Paint-Palette-Design-PNG-File.png" alt="Paint App">
       </div>
       <div class="project-card-info">
+        <h4>Frontend · Canvas API</h4>
         <h2>Interactive Paint App</h2>
-        <h4>Frontend Project</h4>
         <p>A simple painting app built with HTML, CSS &amp; JS. Draw, erase, fill and create shapes easily!</p>
         <button class="btn" onclick="window.open('https://interactive-paint-app.onrender.com/','_blank')">
-          <svg class="sparkle" viewBox="0 0 24 24" fill="#fff" width="18" height="18"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="sparkle" viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M8 5v14l11-7z"/></svg>
           <span class="text">View Live</span>
         </button>
       </div>
     </div>
 
     <div class="project-card reveal">
+      <span class="project-card-number">08</span>
       <div class="project-card-image">
-        <img src="https://www.pngall.com/wp-content/uploads/12/Cloud-Computing-Technology-PNG.png" alt="Cloud Portal Logo"/>
+        <img src="https://www.pngall.com/wp-content/uploads/12/Cloud-Computing-Technology-PNG.png" alt="Cloud Portal">
       </div>
       <div class="project-card-info">
+        <h4>Cloud Computing · Firebase · GCP</h4>
         <h2>Cloud Portal App</h2>
-        <h4>Cloud Computing</h4>
         <p>A SaaS-based platform integrating Firebase and GCP. Features user authentication, file upload to Firebase Storage, and deployment on Google Cloud.</p>
         <button class="btn" onclick="window.open('https://cloudportal-q1ot.onrender.com/index.html','_blank')">
-          <svg class="sparkle" viewBox="0 0 24 24" fill="#fff" width="18" height="18"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="sparkle" viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M8 5v14l11-7z"/></svg>
           <span class="text">View Live</span>
         </button>
       </div>
     </div>
 
     <div class="project-card reveal">
+      <span class="project-card-number">09</span>
       <div class="project-card-image">
-        <img src="https://cdn-icons-png.flaticon.com/512/11445/11445718.png" alt="CPU Scheduling"/>
+        <img src="https://cdn-icons-png.flaticon.com/512/11445/11445718.png" alt="CPU Scheduling">
       </div>
       <div class="project-card-info">
+        <h4>Algorithms · Frontend</h4>
         <h2>CPU Scheduling Algorithm</h2>
-        <h4>Frontend + Algorithm Project</h4>
         <p>Implemented various CPU scheduling algorithms (FCFS, SJF, Priority, Round Robin) using HTML, CSS, and JavaScript. Includes Gantt chart visualization.</p>
         <button class="btn" onclick="window.open('https://process-scheduler-jp0s.onrender.com/','_blank')">
-          <svg class="sparkle" viewBox="0 0 24 24" fill="#fff" width="18" height="18"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="sparkle" viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M8 5v14l11-7z"/></svg>
           <span class="text">View Live</span>
         </button>
       </div>
     </div>
 
     <div class="project-card reveal">
+      <span class="project-card-number">10</span>
       <div class="project-card-image">
-        <img src="https://png.pngtree.com/png-clipart/20230522/original/pngtree-sticky-notes-png-image_9167205.png" alt="Sticky Notes"/>
+        <img src="https://png.pngtree.com/png-clipart/20230522/original/pngtree-sticky-notes-png-image_9167205.png" alt="Sticky Notes">
       </div>
       <div class="project-card-info">
+        <h4>Desktop Software</h4>
         <h2>Sticky Notes App</h2>
-        <h4>Software</h4>
         <p>Features include quick note saving, to-do lists, reminders, pinned notes, and timestamps for updates.</p>
-        <button class="btn" onclick="window.open('https://www.linkedin.com/posts/raj-patkar-10413b2aa_appdevelopment-productivity-techinnovation-activity-7218280817926488065-LUXs?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEpqKdQBCeeDx83oOwF1vlyCsR3qt_39UTQ','_blank')">
-          <svg class="sparkle" viewBox="0 0 24 24" fill="#fff" width="18" height="18"><path d="M8 5v14l11-7z"/></svg>
+        <button class="btn" onclick="window.open('https://www.linkedin.com/posts/raj-patkar-10413b2aa_appdevelopment-productivity-techinnovation-activity-7218280817926488065-LUXs','_blank')">
+          <svg class="sparkle" viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M8 5v14l11-7z"/></svg>
           <span class="text">View Details</span>
         </button>
       </div>
     </div>
 
     <div class="project-card reveal">
+      <span class="project-card-number">11</span>
       <div class="project-card-image">
-        <img src="https://static.vecteezy.com/system/resources/previews/012/066/505/original/sunny-and-rainy-day-weather-forecast-icon-meteorological-sign-3d-render-png.png" alt="Weather App"/>
+        <img src="https://static.vecteezy.com/system/resources/previews/012/066/505/original/sunny-and-rainy-day-weather-forecast-icon-meteorological-sign-3d-render-png.png" alt="Weather App">
       </div>
       <div class="project-card-info">
+        <h4>Frontend · API Integration</h4>
         <h2>Weather App</h2>
-        <h4>Internship @ Prodigy Infotech</h4>
-        <p>Designed using HTML, CSS, and JavaScript. Fully working weather application available on my GitHub.</p>
+        <p>Designed using HTML, CSS, and JavaScript. Fully working weather application available on my GitHub. Built during internship at Prodigy Infotech.</p>
         <button class="btn" onclick="window.open('https://raj-patkar.github.io/PRODIGY_WD_05/','_blank')">
-          <svg class="sparkle" viewBox="0 0 24 24" fill="#fff" width="18" height="18"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="sparkle" viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M8 5v14l11-7z"/></svg>
           <span class="text">View Live</span>
         </button>
       </div>
     </div>
 
     <div class="project-card reveal">
+      <span class="project-card-number">12</span>
       <div class="project-card-image">
-        <img src="models/Line.png" alt="Line Follower Robot"/>
+        <img src="models/Line.png" alt="Line Follower Robot">
       </div>
       <div class="project-card-info">
+        <h4>Hardware · Arduino · Robotics</h4>
         <h2>Line Follower Robot</h2>
-        <h4>Feb–Mar 2024 · Hardware</h4>
-        <p>A physics project using Arduino Uno to follow a black line path with precision.</p>
+        <p>A physics project using Arduino Uno to follow a black line path with precision. Demonstrates embedded systems and sensor integration.</p>
       </div>
     </div>
 
@@ -213,13 +228,13 @@
 
 <footer class="footer">
   <div class="footer-container">
-    <div class="footer-text">Thanks for visiting!</div>
+    <p class="footer-text">Connect with me</p>
     <div class="social-icons">
-      <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
-      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="https://github.com/Raj-Patkar" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/raj-patkar-10413b2aa/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="mailto:raj5patkar@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
     </div>
-    <div class="footer-copy">&copy; 2025 Raj Portfolio. All rights reserved.</div>
+    <p class="footer-copy">&copy; 2025 Raj Patkar</p>
   </div>
 </footer>
 
@@ -235,7 +250,7 @@
 
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 </body>

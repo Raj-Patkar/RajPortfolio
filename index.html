@@ -1,56 +1,99 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Raj Patkar | Portfolio</title>
-    <link rel="stylesheet" href="style.css" />
 
-    <!-- Syne (display) + DM Sans (body) -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raj Patkar | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
 
-    <script
-      type="module"
-      src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"
-    ></script>
-  </head>
-  <body>
-    <header id="site-header">
-      <nav>
-        <div class="logo">Raj Portfolio</div>
-        <div class="hamburger" onclick="toggleMenu()">
-          <div></div>
-          <div></div>
-          <div></div>
+  <!-- Playfair Display + Merriweather (from reference) -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700;1,800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+
+  <!-- ══════════════════════════════════════════════════════
+         FIXED CANVAS BACKGROUND — plays as page scrolls
+         Opacity: 0.70 · z-index: 0 (behind everything)
+    ══════════════════════════════════════════════════════ -->
+  <canvas id="smile-canvas"></canvas>
+
+  <!-- Gradient overlay above canvas, below content -->
+  <div class="canvas-overlay"></div>
+
+  <!-- ── Navigation ──────────────────────────────────────── -->
+  <header id="site-header" class="hero-mode">
+    <nav>
+      <a href="#hero" class="logo">Raj<span>.</span></a>
+      <div class="hamburger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+      <ul id="nav-menu">
+        <li><a href="#hero" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ── Transition overlay ────────────────────────────── -->
+  <div class="transition-overlay" id="transitionOverlay">
+    <div class="custom-loader"></div>
+  </div>
+
+  <main>
+
+    <!-- ══════════════════════════════════════════════════
+           HERO — Full viewport, transparent
+           Canvas background shows through completely here
+      ══════════════════════════════════════════════════ -->
+    <section id="hero" class="hero-section">
+      <div class="hero-inner">
+        <p class="hero-eyebrow">AI · Full Stack · Software Engineer</p>
+        <h1 class="hero-title">
+          Raj<br /><em>Patkar</em>
+        </h1>
+        <p class="hero-sub">
+          Building intelligent, scalable, and user-centric applications
+          at the intersection of AI/ML and modern web engineering.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn-primary">
+            <i class="fas fa-layer-group"></i> View Projects
+          </a>
+          <a href="#contact" class="btn-ghost">
+            Get in touch
+          </a>
         </div>
-        <ul id="nav-menu">
-          <li><a href="#">Home</a></li>
-          <li><a href="projects.html">Projects</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
+      </div>
+      <div class="scroll-indicator">
+        <span>Scroll</span>
+      </div>
+    </section>
 
-    <main>
-      <!-- ── Hero ─────────────────────────────── -->
-      <div class="main-content">
-        <div class="text-section">
-          <h1 id="animated-heading">
-            Welcome to my <br />
-            portfolio
-          </h1>
-
-          <section class="intro-paragraph">
+    <!-- ══════════════════════════════════════════════════
+           ABOUT — Glass section
+      ══════════════════════════════════════════════════ -->
+    <section id="about" class="glass-section reveal">
+      <p class="section-eyebrow">About Me</p>
+      <div class="about-grid">
+        <div>
+          <h2 id="animated-heading">
+            Welcome to my <br />portfolio
+          </h2>
+          <div class="intro-paragraph">
             <p>
               Hi, I'm <strong>Raj Patkar</strong> — an
-              <strong>AI/ML & Full Stack Developer</strong> passionate about
+              <strong>AI/ML &amp; Full Stack Developer</strong> passionate about
               building <strong>intelligent</strong>, <strong>scalable</strong>,
               and <strong>user-centric applications</strong>. I specialize in
               developing modern web applications using <strong>React</strong>,
@@ -58,297 +101,727 @@
               <strong>Node.js</strong>, while integrating
               <strong>Machine Learning</strong> and
               <strong>Computer Vision</strong> with
-              <strong>TensorFlow</strong> and <strong>PyTorch</strong>. I enjoy
-              solving real-world problems through clean architecture and
-              impactful AI-powered solutions. This portfolio showcases the
-              projects, technologies, and continuous learning that shape my
-              journey as a developer. <br /><br />
-              <em>
-                <strong>
-                  "Transforming ideas into intelligent solutions through code,
-                  creativity, and innovation."
-                </strong>
-              </em>
+              <strong>TensorFlow</strong> and <strong>PyTorch</strong>.<br /><br />
+              <em><strong>
+                  "Transforming ideas into intelligent solutions through
+                  code, creativity, and innovation."
+                </strong></em>
             </p>
-          </section>
+          </div>
         </div>
-
-        <div class="model-section">
+        <div style="display:flex; justify-content:center; align-items:center;">
           <img src="models/profRAJ.jpeg" alt="Raj Patkar" class="raj-image" />
         </div>
       </div>
+    </section>
 
-      <!-- ── Nav Cards ─────────────────────────── -->
-      <section class="dynamic-sections">
-        <div class="card dynamic-card experience reveal">
-          <div class="card-content">
-            <h2>Experience</h2>
-            <p>Explore my journey, internships, and professional roles.</p>
-            <a href="experience.html">
-              <button class="viewmore"><span>View More</span></button>
-            </a>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="glass-section">
+      <p class="section-eyebrow">What I've Built</p>
+      <h2 class="section-title"><span>Projects</span></h2>
+      <p class="section-subtitle">AI, full-stack, and software engineering work.</p>
+
+      <div class="projects-grid">
+
+        <!-- 01 -->
+        <div class="project-card reveal">
+          <div class="project-card-image">
+            <img src="/models/query_lens.png" alt="MedExplain AI">
+          </div>
+          <div class="project-card-info">
+            <div class="project-number">01</div>
+            <p class="project-category">AI · Database · Machine Learning</p>
+            <h3>QueryLens – SQL Performance Prediction</h3>
+            <p>A machine learning framework that predicts SQL query execution time and classifies query complexity using
+              advanced regression, classification, and query optimization techniques.</p>
+            <button class="btn" onclick="window.open('https://github.com/Raj-Patkar/QueryLens','_blank')">
+              <svg class="sparkle" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              View Repo
+            </button>
           </div>
         </div>
 
-        <div class="card dynamic-card projects reveal">
-          <div class="card-content">
-            <h2>Projects</h2>
-            <p>See the projects I've built.</p>
-            <a href="projects.html">
-              <button class="viewmore"><span>View More</span></button>
-            </a>
+        <div class="project-card reveal">
+          <div class="project-card-image">
+            <img src="/models/deepfake.png" alt="MedExplain AI">
+          </div>
+          <div class="project-card-info">
+            <div class="project-number">02</div>
+            <p class="project-category">AI · Deep Learning · Computer Vision</p>
+            <h3>Dual-Paradigm Deepfake Detection</h3>
+            <p>An Custom built AI-powered deepfake detection system combining Siamese-trained EfficientNetB4, spatial
+              attention, and quantum-inspired encoding to accurately distinguish real and manipulated faces.</p>
+            <button class="btn" onclick="window.open('models/Deepfake_Detection_Technical_Paper.pdf','_blank')">
+              <svg class="sparkle" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              View Pdf
+            </button>
           </div>
         </div>
 
-        <div class="card dynamic-card skills reveal">
-          <div class="card-content">
-            <h2>Skills</h2>
-            <p>
-              Browse through the tools, tech stacks, and languages I love
-              working with.
-            </p>
-            <a href="skills.html">
-              <button class="viewmore"><span>View More</span></button>
-            </a>
+        <div class="project-card reveal">
+          <div class="project-card-image">
+            <img src="https://riskandinsurance.com/wp-content/uploads/2023/08/AI-Healthcare-700x525-1-scaled.jpg"
+              alt="MedExplain AI">
+          </div>
+          <div class="project-card-info">
+            <div class="project-number">03</div>
+            <p class="project-category">AI · Healthcare · Vision</p>
+            <h3>MedExplain AI</h3>
+            <p>A full-stack healthcare platform that analyzes medical reports and chest X-rays using AI, DenseNet121
+              computer vision, and Grad-CAM explainability for disease predictions.</p>
+            <button class="btn" onclick="window.open('https://github.com/Raj-Patkar/MedExplain','_blank')">
+              <svg class="sparkle" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              View Repo
+            </button>
           </div>
         </div>
-      </section>
 
-      <!-- ── LeetCode ───────────────────────────── -->
-      <section class="leetcode-section reveal">
-        <h2 class="leetcode-heading">Checkout My LeetCode Live Stats</h2>
-        <p>
-          I'm actively solving algorithmic challenges to sharpen my coding
-          skills.
-        </p>
+        <!-- 02 -->
+        <div class="project-card reveal">
+          <div class="project-card-image">
+            <img src="https://www.mindgate.solutions/wp-content/uploads/2019/08/adopt-digital-transaction.jpeg"
+              alt="AI Credit Scoring">
+          </div>
+          <div class="project-card-info">
+            <div class="project-number">04</div>
+            <p class="project-category">AI · Fintech · Neuro-Fuzzy</p>
+            <h3>Smart Loan</h3>
+            <p>An AI-driven fintech system evaluating customer creditworthiness using a two-stage neuro-fuzzy model with
+              machine learning loan default prediction.</p>
+            <button class="btn" onclick="window.open('models/Smartloan.pdf','_blank')">
+              <svg class="sparkle" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              View Live
+            </button>
+          </div>
+        </div>
 
-        <div class="leetcode-flex-container">
-          <div class="leetcode-stats-container">
+        <!-- 03 -->
+        <div class="project-card reveal">
+          <div class="project-card-image">
             <img
-              src="https://leetcard.jacoblin.cool/RajPatkar?theme=dark&font=baloo"
-              alt="LeetCode Stats"
-            />
-            <a
-              href="https://leetcode.com/RajPatkar"
-              target="_blank"
-              rel="noopener"
-              class="profile-btn"
-            >
-              Checkout Profile
-            </a>
+              src="https://s.yimg.com/uu/api/res/1.2/N23vi8FHQvGVb.WMSF8z0A--~B/aD05MDA7dz0xMjAwO2FwcGlkPXl0YWNoeW9u/http://globalfinance.zenfs.com/en_us/Finance/US_AFTP_SILICONALLEY_H_LIVE/The_historical_origins_of_6-84d9c25c8bd9c773cad44bfcb514bcaa"
+              alt="AI Content Moderation">
           </div>
+          <div class="project-card-info">
+            <div class="project-number">05</div>
+            <p class="project-category">AI · NLP · Computer Vision</p>
+            <h3>AI Content Moderation</h3>
+            <p>An AI-powered content moderation system analyzing text and images in real time to identify harmful or
+              inappropriate content.</p>
+            <button class="btn" onclick="window.open('models/AI-CensorPRO-report-1.pdf','_blank')">
+              <svg class="sparkle" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              View Live
+            </button>
+          </div>
+        </div>
 
-          <div class="badge-container">
-            <h3 class="badge-heading">My Current Badges</h3>
-            <div class="scrolling-badges">
-              <div class="badge-track">
-                <img src="models/badge1.png" alt="Badge 1" />
-                <img src="models/badge2.png" alt="Badge 2" />
-                <img src="models/badge3.png" alt="Badge 3" />
-                <img src="models/badge4.png" alt="Badge 4" />
-                <img src="models/badge1.png" alt="Badge 1" />
-                <img src="models/badge2.png" alt="Badge 2" />
-                <img src="models/badge3.png" alt="Badge 3" />
-                <img src="models/badge4.png" alt="Badge 4" />
-              </div>
+        <!-- 04 -->
+        <div class="project-card reveal">
+          <div class="project-card-image">
+            <img src="https://www.yyan.in/wp-content/uploads/2022/05/complaint.png" alt="AI Complaint Management">
+          </div>
+          <div class="project-card-info">
+            <div class="project-number">06</div>
+            <p class="project-category">ML · NLP · Classification</p>
+            <h3>AI Complaint Management System</h3>
+            <p>ML-powered web app that analyzes student complaints, performs multilingual classification (English +
+              Hinglish), and clusters similar issues.</p>
+            <button class="btn" onclick="window.open('https://github.com/Raj-Patkar/Smart_Complaint','_blank')">
+              <svg class="sparkle" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              View Repo
+            </button>
+          </div>
+        </div>
+
+        <!-- 05 -->
+        <div class="project-card reveal">
+          <div class="project-card-image">
+            <img src="https://cdn-icons-png.flaticon.com/512/5726/5726455.png" alt="Real-Time Kanban Board">
+          </div>
+          <div class="project-card-info">
+            <div class="project-number">07</div>
+            <p class="project-category">WebSockets · Full Stack</p>
+            <h3>Real-Time Kanban Board</h3>
+            <p>Real-time collaborative Kanban board with live task sync, drag-and-drop columns, task priorities,
+              categories, and attachment support.</p>
+            <button class="btn" onclick="window.open('models/assignment_submission.pdf','_blank')">
+              <svg class="sparkle" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              View Details
+            </button>
+          </div>
+        </div>
+
+        <!-- 06 -->
+        <div class="project-card reveal">
+          <div class="project-card-image">
+            <img src="https://cdn-icons-png.flaticon.com/512/6823/6823086.png" alt="Employee Attrition Prediction">
+          </div>
+          <div class="project-card-info">
+            <div class="project-number">08</div>
+            <p class="project-category">Machine Learning · HR Analytics</p>
+            <h3>Employee Attrition Prediction</h3>
+            <p>Predicts employee attrition using HR analytics data, helping organizations identify high-risk employees
+              and improve retention strategies.</p>
+            <button class="btn" onclick="window.open('https://employee-attrition-j7c5.onrender.com/','_blank')">
+              <svg class="sparkle" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              View Live
+            </button>
+          </div>
+        </div>
+
+        <!-- 07 -->
+        <div class="project-card reveal">
+          <div class="project-card-image">
+            <img src="https://www.pngall.com/wp-content/uploads/13/Paint-Palette-Design-PNG-File.png"
+              alt="Interactive Paint App">
+          </div>
+          <div class="project-card-info">
+            <div class="project-number">09</div>
+            <p class="project-category">Frontend · Canvas API</p>
+            <h3>Interactive Paint App</h3>
+            <p>A painting app built with HTML, CSS &amp; JS. Draw, erase, fill and create shapes with an intuitive
+              interface.</p>
+            <button class="btn" onclick="window.open('https://interactive-paint-app.onrender.com/','_blank')">
+              <svg class="sparkle" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              View Live
+            </button>
+          </div>
+        </div>
+
+
+        <div class="project-card reveal">
+          <div class="project-card-image">
+            <img src="https://cdn-icons-png.flaticon.com/512/11445/11445718.png" alt="CPU Scheduling Visualizer">
+          </div>
+          <div class="project-card-info">
+            <div class="project-number">10</div>
+            <p class="project-category">Frontend · Algorithms</p>
+            <h3>CPU Scheduling Visualizer</h3>
+            <p>Implements FCFS, SJF, Priority, and Round Robin scheduling algorithms with Gantt chart visualization.</p>
+            <button class="btn" onclick="window.open('https://process-scheduler-jp0s.onrender.com/','_blank')">
+              <svg class="sparkle" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              View Live
+            </button>
+          </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="project-card reveal">
+          <div class="project-card-image">
+            <img src="https://png.pngtree.com/png-clipart/20230522/original/pngtree-sticky-notes-png-image_9167205.png"
+              alt="Sticky Notes App">
+          </div>
+          <div class="project-card-info">
+            <div class="project-number">11</div>
+            <p class="project-category">Desktop Software</p>
+            <h3>Sticky Notes App</h3>
+            <p>Features quick note saving, to-do lists, reminders, pinned notes, and timestamps.</p>
+            <button class="btn"
+              onclick="window.open('https://www.linkedin.com/posts/raj-patkar-10413b2aa_appdevelopment-productivity-techinnovation-activity-7218280817926488065-LUXs','_blank')">
+              <svg class="sparkle" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              View Post
+            </button>
+          </div>
+        </div>
+
+        <!-- 11 -->
+        <div class="project-card reveal">
+          <div class="project-card-image">
+            <img
+              src="https://static.vecteezy.com/system/resources/previews/012/066/505/original/sunny-and-rainy-day-weather-forecast-icon-meteorological-sign-3d-render-png.png"
+              alt="Weather App">
+          </div>
+          <div class="project-card-info">
+            <div class="project-number">12</div>
+            <p class="project-category">Frontend · API</p>
+            <h3>Weather App</h3>
+            <p>Fully working weather application built with HTML, CSS, and JavaScript. Developed during internship at
+              Prodigy Infotech.</p>
+            <button class="btn" onclick="window.open('https://raj-patkar.github.io/PRODIGY_WD_05/','_blank')">
+              <svg class="sparkle" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              View Live
+            </button>
+          </div>
+        </div>
+
+        <!-- 12 -->
+        <div class="project-card reveal">
+          <div class="project-card-image">
+            <img src="models/Line.png" alt="Line Follower Robot">
+          </div>
+          <div class="project-card-info">
+            <div class="project-number">13</div>
+            <p class="project-category">Hardware · Arduino · Robotics</p>
+            <h3>Line Follower Robot</h3>
+            <p>Arduino Uno based robot that follows a black line path with precision using IR sensors and embedded C.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+
+    <!-- ══════════════════════════════════════════════════
+           EXPERIENCE — Glass section
+      ══════════════════════════════════════════════════ -->
+    <section id="experience" class="glass-section">
+      <p class="section-eyebrow">My Journey</p>
+      <h2 class="section-title"><span>Experience</span></h2>
+      <p class="section-subtitle">Internships, roles, and organizations that shaped my career.</p>
+
+      <div class="experience-grid">
+
+        <div class="experience-card reveal">
+          <div class="experience-logo">
+            <img src="models/dc.png" alt="DeepCytes Logo" />
+          </div>
+          <h3>DeepCytes Cyber Labs</h3>
+          <h4>AI Analyst Intern</h4>
+          <p>Building automation scripts to analyze cybersecurity data and detect potential threats, enhancing system
+            security and decision-making.</p>
+        </div>
+
+        <div class="experience-card reveal">
+          <div class="experience-logo">
+            <img src="models/craftlabai_logo.jpg" alt="Meta Craftlab Logo" />
+          </div>
+          <h3>Meta Craftlab</h3>
+          <h4>Full Stack Developer Intern</h4>
+          <p>Worked on web applications as part of a full stack team, contributing to real-world projects and enhancing
+            frontend/backend workflows.</p>
+        </div>
+
+        <div class="experience-card reveal">
+          <div class="experience-logo">
+            <img src="models/prodigy_infotech_logo.jpg" alt="Prodigy InfoTech Logo" />
+          </div>
+          <h3>Prodigy InfoTech</h3>
+          <h4>Web Developer Intern</h4>
+          <p>Created web applications and responsive layouts. Practical implementation of HTML, CSS, and JavaScript.</p>
+        </div>
+
+        <div class="experience-card reveal">
+          <div class="experience-logo">
+            <img src="models/VIT.png" alt="VIT Logo" />
+          </div>
+          <h3>Vidyalankar Institute of Tech</h3>
+          <h4>YouTube Content Creator</h4>
+          <p>Produced and hosted technical videos for the official SandboxVIT college channel, engaging students in
+            academic and tech discussions.</p>
+        </div>
+
+        <div class="experience-card reveal">
+          <div class="experience-logo">
+            <img src="models/gdg.jpg" alt="GDG Logo" />
+          </div>
+          <h3>Google Developer Group — VIT</h3>
+          <h4>Media Core Member</h4>
+          <p>Led visual storytelling and promotional content for GDG events, boosting student engagement through
+            multimedia strategy.</p>
+        </div>
+
+        <div class="experience-card reveal">
+          <div class="experience-logo">
+            <img src="models/CDAC.jpg" alt="CDAC Logo" />
+          </div>
+          <h3>CDAC Cloud Computing</h3>
+          <h4>SMVITA Institute</h4>
+          <p>Completed intensive CDAC Cloud Computing course. Gained hands-on experience with cloud infrastructure,
+            deployment, and services.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+           SKILLS — Glass section
+      ══════════════════════════════════════════════════ -->
+    <section id="skills" class="glass-section">
+      <p class="section-eyebrow">What I Know</p>
+      <h2 class="section-title"><span>Skill Cloud</span></h2>
+      <p class="section-subtitle">Technologies, tools, and capabilities I bring to every project.</p>
+
+      <div class="skills-grid">
+
+        <div class="skill-category reveal">
+          <h3><i class="fas fa-code"></i> Technical</h3>
+          <div class="tags">
+            <span>Python</span><span>Data Structures</span><span>C</span>
+            <span>Java</span><span>JavaScript</span><span>Assembly</span>
+            <span>HTML / CSS</span><span>React</span><span>Next.js</span>
+            <span>Node.js</span><span>Flask</span><span>AI / ML</span>
+            <span>MATLAB</span><span>SQL</span><span>Cloud</span>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3><i class="fas fa-tools"></i> Tools &amp; Platforms</h3>
+          <div class="tags">
+            <span>GitHub</span><span>VS Code</span><span>Cursor</span>
+            <span>MySQL Workbench</span><span>AutoCAD</span><span>LTspice</span>
+            <span>DevC++</span><span>Cascadeur</span><span>Figma</span>
+            <span>AWS</span><span>GCP</span><span>Azure</span>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3><i class="fas fa-brain"></i> Soft Skills</h3>
+          <div class="tags">
+            <span>Public Speaking</span>
+            <span>Team Coordination</span>
+            <span>Team Leadership</span>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3><i class="fas fa-language"></i> Languages</h3>
+          <div class="tags">
+            <span>English</span><span>Hindi</span><span>Marathi</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+           LEETCODE — Glass section
+      ══════════════════════════════════════════════════ -->
+    <section class="glass-section reveal">
+      <p class="section-eyebrow">Competitive Programming</p>
+      <h2 class="section-title">LeetCode <span>Stats</span></h2>
+      <p class="section-subtitle">Actively solving algorithmic challenges to sharpen my coding skills.</p>
+
+      <div class="leetcode-inner">
+        <div class="leetcode-stats-container">
+          <img src="https://leetcard.jacoblin.cool/RajPatkar?theme=dark&font=baloo" alt="LeetCode Stats" />
+          <a href="https://leetcode.com/RajPatkar" target="_blank" rel="noopener" class="profile-btn">
+            Checkout Profile
+          </a>
+        </div>
+
+        <div class="badge-container">
+          <h3 class="badge-heading">My Badges</h3>
+          <div class="scrolling-badges">
+            <div class="badge-track">
+              <img src="models/badge1.png" alt="Badge 1" />
+              <img src="models/badge2.png" alt="Badge 2" />
+              <img src="models/badge3.png" alt="Badge 3" />
+              <img src="models/badge4.png" alt="Badge 4" />
+              <img src="models/badge1.png" alt="Badge 1" />
+              <img src="models/badge2.png" alt="Badge 2" />
+              <img src="models/badge3.png" alt="Badge 3" />
+              <img src="models/badge4.png" alt="Badge 4" />
             </div>
           </div>
         </div>
-      </section>
-    </main>
-
-    <!-- Transition overlay -->
-    <div class="transition-overlay" id="transitionOverlay">
-      <div class="custom-loader"></div>
-    </div>
-
-    <!-- ── Resume ─────────────────────────────── -->
-    <section class="resume-download reveal">
-      <h2>Download My Resume</h2>
-      <a href="models/Raj_Resume (2).pdf" target="_blank" rel="noopener">
-        <button class="button-resume">
-          <i class="fas fa-download"></i>
-          <span class="button-content">Download</span>
-        </button>
-      </a>
+      </div>
     </section>
 
-    <!-- ── Footer ─────────────────────────────── -->
-    <footer class="footer">
-      <div class="footer-container">
-        <p class="footer-text">Connect with me</p>
-        <div class="social-icons">
-          <a
-            href="https://github.com/Raj-Patkar"
-            target="_blank"
-            aria-label="GitHub"
-          >
-            <i class="fab fa-github"></i>
-          </a>
-          <a
-            href="https://www.linkedin.com/in/raj-patkar-10413b2aa/"
-            target="_blank"
-            aria-label="LinkedIn"
-          >
-            <i class="fab fa-linkedin-in"></i>
-          </a>
-          <a href="mailto:raj5patkar@gmail.com" aria-label="Email">
-            <i class="fas fa-envelope"></i>
-          </a>
+    <!-- ══════════════════════════════════════════════════
+           CONTACT — Glass section
+      ══════════════════════════════════════════════════ -->
+    <section id="contact" class="glass-section">
+      <p class="section-eyebrow">Get In Touch</p>
+      <h2 class="section-title"><span>Contact Me</span></h2>
+
+      <div class="contact-layout">
+
+        <!-- Left: info + links -->
+        <div class="contact-info">
+          <h2>Let's work<br /><em>together.</em></h2>
+          <p>
+            Have a project in mind, an opportunity to share, or just want to
+            say hello? I'd love to hear from you.
+          </p>
+
+          <div class="contact-links">
+            <a href="https://github.com/Raj-Patkar" target="_blank" class="contact-link">
+              <i class="fab fa-github"></i>
+              github.com/Raj-Patkar
+            </a>
+            <a href="https://www.linkedin.com/in/raj-patkar-10413b2aa/" target="_blank" class="contact-link">
+              <i class="fab fa-linkedin-in"></i>
+              linkedin.com/in/raj-patkar
+            </a>
+            <a href="mailto:raj5patkar@gmail.com" class="contact-link">
+              <i class="fas fa-envelope"></i>
+              raj5patkar@gmail.com
+            </a>
+          </div>
+
+          <div style="margin-top: 32px; text-align:center;">
+            <a href="models/Resume_Raj.pdf" target="_blank" rel="noopener">
+              <button class="button-resume">
+                <i class="fas fa-download"></i> Download Resume
+              </button>
+            </a>
+          </div>
         </div>
-        <p class="footer-copy">&copy; 2025 Raj Patkar</p>
+
+        <!-- Right: form -->
+        <form action="https://formspree.io/f/movwlkzy" method="POST" class="contact-form">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Write your message..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+
       </div>
-    </footer>
+    </section>
 
-    <script type="module" src="main.js"></script>
-    <script>
-      /* ── Animated Heading ── */
-      function initAnimatedHeading() {
-        const h1 = document.getElementById("animated-heading");
-        if (!h1) return;
+  </main>
 
-        const text = h1.innerHTML;
+  <!-- ── Footer ─────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer-container">
+      <p class="footer-text">Connect with me</p>
+      <div class="social-icons">
+        <a href="https://github.com/Raj-Patkar" target="_blank" aria-label="GitHub">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/raj-patkar-10413b2aa/" target="_blank" aria-label="LinkedIn">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="mailto:raj5patkar@gmail.com" aria-label="Email">
+          <i class="fas fa-envelope"></i>
+        </a>
+      </div>
+      <p class="footer-copy">&copy; 2025 Raj Patkar</p>
+    </div>
+  </footer>
 
-        // Preserve <br> and split words properly
-        const parts = text.split(/(<br\s*\/?>)/gi);
+  <!-- ══════════════════════════════════════════════════════
+         SMILE — Fixed-Background Scroll-Driven Frame Sequence
+         Canvas is FIXED behind all content (z-index: 0)
+         Frames play as page scrolls (first 3 × viewport)
+         118 frames · smile/ezgif-frame-001.jpg … 118.jpg
+    ══════════════════════════════════════════════════════ -->
+  <script>
+    (function () {
+      const TOTAL_FRAMES = 118;
+      const PREFIX = "smile/ezgif-frame-";
+      const SCROLL_TRAVEL_VH = 3; /* animation completes over this many screen-heights */
 
-        h1.innerHTML = "";
+      const pad = (n) => String(n).padStart(3, "0");
 
-        parts.forEach((part) => {
-          if (part.toLowerCase().includes("<br")) {
-            h1.appendChild(document.createElement("br"));
-          } else {
-            part.split(" ").forEach((word, wIndex, arr) => {
-              const wordSpan = document.createElement("span");
-              wordSpan.style.display = "inline-block";
-
-              [...word].forEach((char) => {
-                const charSpan = document.createElement("span");
-                charSpan.textContent = char;
-                wordSpan.appendChild(charSpan);
-              });
-
-              h1.appendChild(wordSpan);
-
-              // add space after word (IMPORTANT)
-              if (wIndex < arr.length - 1) {
-                h1.appendChild(document.createTextNode(" "));
-              }
-            });
-          }
-        });
-
-        const spans = h1.querySelectorAll("span span");
-
-        spans.forEach((span, i) => {
-          span.addEventListener("mouseenter", () => {
-            spans.forEach((s) =>
-              s.classList.remove("hover-main", "hover-side"),
-            );
-            span.classList.add("hover-main");
-            if (spans[i - 1]) spans[i - 1].classList.add("hover-side");
-            if (spans[i + 1]) spans[i + 1].classList.add("hover-side");
-          });
-
-          span.addEventListener("mouseleave", () => {
-            spans.forEach((s) =>
-              s.classList.remove("hover-main", "hover-side"),
-            );
-          });
-        });
+      /* Preload all frames */
+      const frames = [];
+      for (let i = 1; i <= TOTAL_FRAMES; i++) {
+        const img = new Image();
+        img.src = `${PREFIX}${pad(i)}.jpg`;
+        frames.push(img);
       }
 
-      /* ── Floating Cards ── */
-      function animateCards() {
-        const cards = document.querySelectorAll(".dynamic-card");
-        let t = 0;
-        function loop() {
-          t += 0.025;
-          cards.forEach((c, i) => {
-            c.style.transform = `translateY(${Math.sin(t + i * 1.1) * 14}px)`;
-          });
-          requestAnimationFrame(loop);
+      const canvas = document.getElementById("smile-canvas");
+      const ctx = canvas.getContext("2d");
+
+      let currentFrame = 0;
+      let isReady = false;
+      let rafId = null;
+
+      /* ── Size canvas to viewport ── */
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        if (isReady) drawFrame(currentFrame);
+      }
+
+      /* ── Draw frame with cover-crop behaviour ── */
+      function drawFrame(index) {
+        const img = frames[index];
+        if (!img || !img.complete || !img.naturalWidth) return;
+
+        const iw = img.naturalWidth, ih = img.naturalHeight;
+        const cw = canvas.width, ch = canvas.height;
+        const imgAR = iw / ih;
+        const canvasAR = cw / ch;
+
+        let sx = 0, sy = 0, sw = iw, sh = ih;
+        if (imgAR > canvasAR) {
+          /* image wider → crop sides */
+          sw = ih * canvasAR;
+          sx = (iw - sw) / 2;
+        } else {
+          /* image taller → crop top/bottom */
+          sh = iw / canvasAR;
+          sy = (ih - sh) / 2;
         }
-        loop();
+
+        ctx.clearRect(0, 0, cw, ch);
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, cw, ch);
+        currentFrame = index;
       }
 
-      /* ── Gradient BG ── */
-      function animateGradient() {
-        const root = document.documentElement;
-        let s = 0;
-        function tick() {
-          s += 0.015;
-          const r1 = Math.round(80 + 60 * Math.sin(s));
-          const g1 = Math.round(60 + 40 * Math.sin(s + 2));
-          const b1 = Math.round(180 + 60 * Math.sin(s + 4));
-          const r2 = Math.round(180 + 60 * Math.sin(s + 1));
-          const g2 = Math.round(60 + 40 * Math.sin(s + 3));
-          const b2 = Math.round(100 + 50 * Math.sin(s + 5));
-          root.style.setProperty("--color1", `${r1},${g1},${b1}`);
-          root.style.setProperty("--color2", `${r2},${g2},${b2}`);
-          requestAnimationFrame(tick);
-        }
-        tick();
+      /* ── First frame ready → show canvas ── */
+      frames[0].onload = () => {
+        isReady = true;
+        resizeCanvas();
+        canvas.style.opacity = '1';
+      };
+
+      /* ── Map scroll → frame index ── */
+      function getFrameIndex() {
+        const travel = window.innerHeight * SCROLL_TRAVEL_VH;
+        const progress = Math.min(Math.max(window.scrollY / travel, 0), 1);
+        return Math.min(Math.round(progress * (TOTAL_FRAMES - 1)), TOTAL_FRAMES - 1);
       }
 
-      /* ── Scroll Reveal ── */
-      function initReveal() {
-        const els = document.querySelectorAll(".reveal");
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((e) => {
-              if (e.isIntersecting) {
-                e.target.classList.add("visible");
-              }
+      /* ── rAF-throttled scroll handler ── */
+      function onScroll() {
+        if (rafId) return;
+        rafId = requestAnimationFrame(() => {
+          rafId = null;
+          const idx = getFrameIndex();
+          if (idx !== currentFrame) drawFrame(idx);
+        });
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+    })();
+  </script>
+
+  <!-- ══════════════════════════════════════════════════════
+         PAGE INTERACTIONS
+    ══════════════════════════════════════════════════════ -->
+  <script>
+    /* ── Animated Heading ── */
+    function initAnimatedHeading() {
+      const h1 = document.getElementById("animated-heading");
+      if (!h1) return;
+      const text = h1.innerHTML;
+      const parts = text.split(/(<br\s*\/?> *)/gi);
+      h1.innerHTML = "";
+      parts.forEach((part) => {
+        if (/^<br/i.test(part.trim())) {
+          h1.appendChild(document.createElement("br"));
+        } else {
+          part.split(" ").forEach((word, wi, arr) => {
+            if (!word) return;
+            const ws = document.createElement("span");
+            ws.style.display = "inline-block";
+            [...word].forEach((ch) => {
+              const cs = document.createElement("span");
+              cs.textContent = ch;
+              ws.appendChild(cs);
             });
-          },
-          { threshold: 0.15 },
-        );
-        els.forEach((el) => io.observe(el));
-      }
-
-      /* ── Navbar blur on scroll ── */
-      function initNavScroll() {
-        const header = document.getElementById("site-header");
-        window.addEventListener("scroll", () => {
-          header.classList.toggle("scrolled", window.scrollY > 30);
-        });
-      }
-
-      /* ── Page transitions ── */
-      function initPageTransitions() {
-        const overlay = document.getElementById("transitionOverlay");
-        if (!overlay) return;
-        document.querySelectorAll(".viewmore").forEach((btn) => {
-          btn.addEventListener("click", function (e) {
-            e.preventDefault();
-            const href = this.closest("a")?.getAttribute("href");
-            if (!href) return;
-            overlay.classList.add("active");
-            setTimeout(() => {
-              window.location.href = href;
-            }, 900);
+            h1.appendChild(ws);
+            if (wi < arr.length - 1) h1.appendChild(document.createTextNode(" "));
           });
-        });
-        window.addEventListener("pageshow", () =>
-          overlay.classList.remove("active"),
-        );
-        setTimeout(() => overlay.classList.remove("active"), 2000);
-      }
-
-      /* ── Mobile Menu ── */
-      function toggleMenu() {
-        document.getElementById("nav-menu")?.classList.toggle("active");
-      }
-
-      document.addEventListener("DOMContentLoaded", () => {
-        initAnimatedHeading();
-        animateCards();
-        animateGradient();
-        initReveal();
-        initNavScroll();
-        initPageTransitions();
+        }
       });
-    </script>
-  </body>
+
+      const spans = h1.querySelectorAll("span span");
+      spans.forEach((span, i) => {
+        span.addEventListener("mouseenter", () => {
+          spans.forEach((s) => s.classList.remove("hover-main", "hover-side"));
+          span.classList.add("hover-main");
+          if (spans[i - 1]) spans[i - 1].classList.add("hover-side");
+          if (spans[i + 1]) spans[i + 1].classList.add("hover-side");
+        });
+        span.addEventListener("mouseleave", () =>
+          spans.forEach((s) => s.classList.remove("hover-main", "hover-side"))
+        );
+      });
+    }
+
+    /* ── Scroll Reveal ── */
+    function initReveal() {
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add("visible");
+        }),
+        { threshold: 0.10 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    }
+
+    /* ── Navbar — hero-mode pill → solid glass on scroll ── */
+    function initNavScroll() {
+      const header = document.getElementById("site-header");
+      const heroH = window.innerHeight * 0.6;
+
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY;
+        if (y > heroH) {
+          header.classList.remove("hero-mode");
+          header.classList.add("scrolled");
+        } else {
+          header.classList.add("hero-mode");
+          header.classList.remove("scrolled");
+        }
+
+        /* Highlight active nav link */
+        const sections = ["hero", "about", "projects", "experience", "skills", "contact"];
+        let current = "hero";
+        sections.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= 100) current = id;
+        });
+        document.querySelectorAll("#nav-menu a").forEach((a) => {
+          a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
+        });
+      }, { passive: true });
+    }
+
+    /* ── Mobile Menu ── */
+    function toggleMenu() {
+      document.getElementById("nav-menu")?.classList.toggle("active");
+    }
+
+    /* Close mobile menu on nav link click */
+    document.querySelectorAll("#nav-menu a").forEach((a) => {
+      a.addEventListener("click", () =>
+        document.getElementById("nav-menu")?.classList.remove("active")
+      );
+    });
+
+    /* ── Page load ── */
+    document.addEventListener("DOMContentLoaded", () => {
+      initAnimatedHeading();
+      initReveal();
+      initNavScroll();
+    });
+  </script>
+
+</body>
+
 </html>
